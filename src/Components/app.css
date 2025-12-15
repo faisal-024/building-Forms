@@ -1,0 +1,138 @@
+/*all form body*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Lato', serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(#d0d6d9, #b1b4ba);
+  color: #d9e2f1;
+  min-height: 100vh;
+}
+
+
+
+/*image and p */
+header img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #758a8a;
+  filter: drop-shadow(0 0 4px rgba(31, 42, 42, 0.5));
+}
+header {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+header h1 {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  margin: 1rem 0;
+  letter-spacing: 0.2rem;
+  color: #2f4444;
+}
+
+
+
+
+/* Form container */
+form {
+  width: 320px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 10px;
+  background: #97c09a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: sans-serif;
+}
+
+/* Heading */
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Input row layout */
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Label + Input group */
+.control {
+  display: flex;
+  flex-direction: column;
+}
+
+.control label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.control input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* Buttons */
+.form-action {
+  margin-top: 20px;
+  display: flex;
+  justify-content:right;
+  gap: 10px;
+}
+
+
+.button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #516950;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.button:hover {
+  background: #2c8f4e;
+}
+
+/* Flat (Reset) button */
+.button-flat {
+  background: #ddd;
+  color: black;
+}
+
+.button-flat:hover {
+  background: #c8c8c8;
+}
+/* admin text*/
+.admin-text{
+  color: black;
+  text-align: center;
+}
+
+/*admin button */
+.admin-button{
+    padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #516950;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+.admin{
+  text-align: center;
+}
