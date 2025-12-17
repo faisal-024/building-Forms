@@ -76,6 +76,18 @@ form h2 {
   margin-bottom: 5px;
 }
 
+.login-text{
+  color:rgb(31, 80, 38)
+}
+
+.signup-text{
+  color: rgb(3, 31, 7);
+}
+.signup-text a{
+   margin-left: 8px;
+   color: rgb(31, 80, 38)
+}
+
 .control input {
   padding: 10px;
   border: 1px solid #ccc;
@@ -134,5 +146,10 @@ form h2 {
   transition: 0.2s;
 }
 .admin{
+  text-align: center;
+}
+/* error text */
+.error-text{
+  color: black;
   text-align: center;
 }

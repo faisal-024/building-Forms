@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import './App.css'
 import { Link } from 'react-router-dom'
 import axios from 'axios';
-import { useDispatch } from "react-redux"
-import { setUser  } from '../store';
+import { useDispatch, useSelector } from "react-redux"
+import { setUser } from '../store';
 
 
 export default function Login() {
@@ -12,6 +12,13 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const user = useSelector((state) => state.user);
+
+  React.useEffect(() => {
+    if (user.isLoggedIn || user.isLoggedIn === true) {
+      navigate('/admin');
+    }
+  }, [navigate, user.isLoggedIn])
 
   function handleReset() {
     setEmail('');
@@ -29,7 +36,7 @@ export default function Login() {
     axios
       .post("http://localhost:3000/api/login", { email, password })
       .then((response) => {
-        dispatch (setUser({email, token: response.data.token}))
+        dispatch(setUser({ email, token: response.data.token }))
         navigate('/admin');
       })
       .catch((error) => {
@@ -40,11 +47,11 @@ export default function Login() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Login</h2>
+      <h2 className='login-text'>Login</h2>
 
       <div className="control-row">
         <div className="control">
-          <label>Email</label>
+          <label className='login-text'>Email</label>
           <input
             type="email"
             value={email}
@@ -54,7 +61,7 @@ export default function Login() {
         </div>
 
         <div className="control">
-          <label>Password</label>
+          <label className='login-text'>Password</label>
           <input
             type="password"
             value={password}
@@ -66,7 +73,7 @@ export default function Login() {
 
       <p className='signup-text'>
         don't have an account?{''}
-        <Link to="/signup">Create one</Link>
+        <Link to="/signup">Sign Up</Link>
       </p>
 
       <p className="form-action">

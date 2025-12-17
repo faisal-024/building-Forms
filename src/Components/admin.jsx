@@ -1,23 +1,20 @@
-import { useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { clearUser } from "../store"; 
 import { useNavigate } from "react-router-dom"
 
 export default function Admin() {
-    const userInfo = useSelector ((state) => state.user)
+  
     const navigate = useNavigate();
     const dispatch =useDispatch()
 
- useEffect(() => {
-     if (!userInfo.isLoggedIn) {
 
-    navigate('/login');
-  }
- }, [userInfo.isLoggedIn, navigate])
     function handlelogout() {
         dispatch(clearUser());
         navigate("/login")
     }
+
+    console.log("admin")
+
     return (
         <div>
             <h1 className="admin-text">
