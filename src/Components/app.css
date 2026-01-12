@@ -1,155 +1,269 @@
-/*all form body*/
+/* Global reset */
 * {
   box-sizing: border-box;
 }
 
+/* Body */
 body {
   margin: 0;
-  font-family: 'Lato', serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(#d0d6d9, #b1b4ba);
-  color: #d9e2f1;
+  font-family: 'Lato', sans-serif;
+  background: linear-gradient(135deg, #1f4037, #99f2c8);
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #f5f7fa;
+  animation: fadeIn 1s ease-in;
 }
 
-
-
-/*image and p */
-header img {
-  width: 5rem;
-  height: 5rem;
-  object-fit: contain;
-  border-radius: 50%;
-  border: 2px solid #758a8a;
-  filter: drop-shadow(0 0 4px rgba(31, 42, 42, 0.5));
-}
+/* Header */
 header {
   margin: 2rem 0;
   text-align: center;
+  animation: slideDown 0.8s ease-out;
+}
+
+header img {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 header h1 {
   font-family: 'Quicksand', sans-serif;
-  font-weight: 700;
-  font-size: 3rem;
+  font-size: 2.8rem;
   margin: 1rem 0;
-  letter-spacing: 0.2rem;
-  color: #2f4444;
+  letter-spacing: 0.15rem;
+  color: #ffffff;
 }
 
-
-
-
-/* Form container */
+/* Form */
 form {
-  width: 320px;
-  margin: 40px auto;
-  padding: 20px;
-  border-radius: 10px;
-  background: #97c09a;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  font-family: sans-serif;
+  width: 340px;
+  padding: 32px;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1f2933;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  animation: popUp 0.8s ease-out;
 }
 
-/* Heading */
 form h2 {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  color: #1f4037;
 }
 
-/* Input row layout */
+/* Layout */
 .control-row {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 18px;
 }
 
-/* Label + Input group */
 .control {
   display: flex;
   flex-direction: column;
+  padding-top: 1rem;
 }
 
 .control label {
   font-weight: 600;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
+  color: #374151;
 }
 
-.login-text{
-  color:rgb(31, 80, 38)
-}
-
-.signup-text{
-  color: rgb(3, 31, 7);
-}
-.signup-text a{
-   margin-left: 8px;
-   color: rgb(31, 80, 38)
-}
-
+/* Inputs */
 .control input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
 }
+
+.control input:focus {
+  border-color: #38ef7d;
+  box-shadow: 0 0 0 3px rgba(56, 239, 125, 0.25);
+  transform: scale(1.02);
+}
+
+.Emailerror-text {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+/* Signup Dropdown Container */
+.Signup-dropdown {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  position: relative; 
+  padding-top: 1rem;
+}
+
+.Signup-dropdown label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 15px;
+  padding-top: 2px;
+}
+
+/* The select element */
+.Signup-dropdown select {
+  width: 100%;
+  padding: 12px 14px;
+  padding-right: 40px; 
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  outline: none;
+  background-color: #ffffff;
+  color: #1f2933;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+
+/* Focus effect */
+.Signup-dropdown select:focus {
+  border-color: #38ef7d;
+  box-shadow: 0 0 0 3px rgba(56, 239, 125, 0.25);
+  transform: scale(1.02);
+}
+
 
 /* Buttons */
 .form-action {
-  margin-top: 20px;
+  margin-top: 25px;
   display: flex;
-  justify-content:right;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
+.button,
+.admin-button {
+  padding: 12px 22px;
+  border-radius: 30px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
 
 .button {
-  padding: 10px 18px;
-  border: none;
-  border-radius: 6px;
-  background: #516950;
-  color: white;
-  cursor: pointer;
-  font-size: 15px;
-  transition: 0.2s;
+  background: linear-gradient(135deg, #11998e, #38ef7d);
 }
 
-.button:hover {
-  background: #2c8f4e;
+.admin-button {
+  background: linear-gradient(135deg, #ff512f, #dd2476);
 }
 
-/* Flat (Reset) button */
+.button:hover,
+.admin-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.button:active,
+.admin-button:active {
+  transform: scale(0.95);
+}
+
+/* Flat button */
 .button-flat {
-  background: #ddd;
-  color: black;
+  background: transparent;
+  border: 2px solid #11998e;
+  color: #11998e;
 }
 
 .button-flat:hover {
-  background: #c8c8c8;
-}
-/* admin text*/
-.admin-text{
-  color: black;
-  text-align: center;
+  background: rgba(17, 153, 142, 0.1);
 }
 
-/*admin button */
-.admin-button{
-    padding: 10px 18px;
-  border: none;
-  border-radius: 6px;
-  background: #516950;
-  color: white;
-  cursor: pointer;
-  font-size: 15px;
-  transition: 0.2s;
-}
-.admin{
+/* Text sections */
+.login-text,
+.signup-text {
   text-align: center;
+  margin-top: 15px;
+  color: #374151;
 }
-/* error text */
-.error-text{
-  color: black;
+
+.signup-text a {
+  color: #11998e;
+  font-weight: bold;
+  text-decoration: none;
+  position: relative;
+}
+
+.signup-text a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -3px;
+  background: #11998e;
+  transition: width 0.3s ease;
+}
+
+.signup-text a:hover::after {
+  width: 100%;
+}
+
+/* Admin */
+.admin {
   text-align: center;
+  margin-top: 20px;
 }
+
+/* Error text */
+.error-text {
+  color: 
+  #232522;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: bold;
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes popUp {
+  from {
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
